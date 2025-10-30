@@ -1,0 +1,24 @@
+services:
+  # rag-agent-front:
+  #   build: 
+  #     context: .
+  #     dockerfile: dockerfile.distroless.front.pip
+  #   container_name: rag-agent-container-streamlit
+  #   ports:
+  #     - "8501:8501"
+  #   environment:
+  #     - OPENAI_API_KEY=${OPENAI_API_KEY}
+  #   volumes:
+  #     - ./:/app
+
+  rag-agent-api:
+    build: 
+      context: .
+      dockerfile: dockerfile.distroless.api
+    container_name: rag-agent-container-api
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - API_HOST=${API_HOST}
+      - API_PORT=${API_PORT}

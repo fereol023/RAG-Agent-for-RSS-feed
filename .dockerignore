@@ -1,0 +1,9 @@
+.env
+.venv
+.env12
+logs**
+**archive/
+**/**/__pycache__/
+*.pyc
+data/
+config/secrets.yml

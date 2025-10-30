@@ -1,0 +1,27 @@
+# distroless : minimal docker image for (python) apps [no shell, no pkg mgt. aka apk, no sh manager etc.] - 
+# builder + runtime - builder stages are cached 
+# alpine images are small but not distroless - can use them with the same pattern (builder + runtime)
+# builder stage
+FROM python:3.12-slim as builder
+ENV VENV=/opt/venv
+WORKDIR /app
+COPY . .
+RUN pip install uv
+RUN uv venv --clear $VENV && uv pip install --venv=$VENV --upgrade pip
+RUN uv pip install -r requirements.dev.txt
+# RUN uv pip install --system streamlit
+RUN ln -sf /usr/bin/python $VENV/bin/python
+
+
+
+FROM gcr.io/distroless/python3
+ENV VENV=/opt/venv
+WORKDIR /app
+COPY --from=builder $VENV $VENV
+COPY --from=builder app app
+RUN ls /app
+# Copy the Python virtual environment
+ENV PATH="$VENV/bin:$PATH"
+RUN ls /app
+EXPOSE 8501
+CMD ["uv", "run", "streamlit", "run" , "frontend/app.py", "--server.address=0.0.0.0"]

@@ -1,0 +1,16 @@
+FROM python:3.12-slim
+WORKDIR /app
+# install from lock file if exists else from requirements.txt
+COPY . .
+RUN pip install uv
+RUN uv venv --clear && uv pip install -r requirements.dev.txt
+# regenere un nouveau uv lock sur la base de pyproject.toml
+# RUN uv pip compile pyproject.toml --output-file uv.lock
+# RUN uv venv --python=/usr/local/bin/python3.12 --clear \
+#     && uv pip install --project .
+RUN echo "SERVER_PORT is ${SERVER_PORT}"
+EXPOSE 8501
+CMD ["uv", "run", "streamlit", "run", "frontend/app.py", "--server.address=0.0.0.0"]
+
+# mettre une env var le nombre de k derniers urls a considerer dans le flux rss 
+# 

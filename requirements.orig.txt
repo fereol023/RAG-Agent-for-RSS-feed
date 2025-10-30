@@ -1,0 +1,10 @@
+bs4
+streamlit
+beautifulsoup4 
+langchain 
+langchain-openai
+langchain-chroma
+langchain-text-splitters
+langchain-community
+langgraph
+typing-extensions
